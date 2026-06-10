@@ -54,3 +54,34 @@ oo
 ```
 
 ポリオミノは回転、裏返しを可能と考える。
+
+## 実装しているアルゴリズム
+
+### ポリオミノの敷き詰め問題（solve.py / dancinglinks.py）
+
+敷き詰め問題をexact cover problemに変換し、Knuth's Algorithm X + Dancing Linksで全解を探索する。
+
+### fixedなn-ominoの列挙（polyomino.py）
+
+Redelmeier's algorithm（1981）で回転・反転を区別したn-ominoを重複なく列挙する。
+個数は[OEIS A001168](https://oeis.org/A001168)と一致する。
+
+### free / one-sidedなn-ominoの列挙（free_polyomino.py）
+
+Redelmeier's algorithmで列挙したfixedなポリオミノを、回転・反転の正規形
+（8通りの変換のうち辞書順最小の形）で分類する。
+
+* free（回転・反転を同一視）: [OEIS A000105](https://oeis.org/A000105)
+* one-sided（回転のみ同一視）: [OEIS A000988](https://oeis.org/A000988)
+
+### ドミノタイリングの数え上げ（domino_tiling.py）
+
+盤面を1x2のドミノで敷き詰める方法の総数を2つの方法で数える。
+
+* 輪郭線DP（broken profile DP）: O(h * w * 2^w)。穴あき盤面など任意の領域に使える。
+* Kasteleynの公式（1961）: 長方形限定だが三角関数の積だけで計算できる閉じた式。
+  統計力学のダイマー模型の研究から生まれた。
+
+8x8のチェス盤の敷き詰め方が12,988,816通りであることや、
+対角の隅を2つ取り除いたチェス盤が敷き詰め不可能であること
+（mutilated chessboard problem）がテストで確認できる。
